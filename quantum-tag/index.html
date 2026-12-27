@@ -28,10 +28,10 @@ header button{height:32px;padding:0 10px;white-space:nowrap}
 </style>
 <header>
 <h1>Quantum Tag course</h1>
-<button id="lay" aria-haspopup="true" aria-expanded="false">Switchyard ▾</button>
-<button id="undo" class="ed" title="undo (ctrl or cmd + z)">Undo</button>
-<button id="redo" class="ed" title="redo (ctrl or cmd + shift + z)">Redo</button>
-<span id="stat" role="status"></span>
+<button id="lay" aria-haspopup="true" aria-expanded="false" data-tip="switch layouts">Switchyard ▾</button>
+<button id="undo" class="ed" data-tip="undo (ctrl or cmd + z)">Undo</button>
+<button id="redo" class="ed" data-tip="redo (ctrl or cmd + shift + z)">Redo</button>
+<span id="stat" role="status"></span><p id="credit"><span>measurements</span><i>sizes</i> from <a href="https://diegozc.com/quantum-tag/" data-tip="the room and most block sizes come from this quantum tag map">diegozc.com</a></p>
 </header>
 <style>
 #stage{position:relative;flex:1;overflow:hidden;touch-action:none}
@@ -68,14 +68,14 @@ header button{height:32px;padding:0 10px;white-space:nowrap}
 .pop i{flex:none;width:14px;height:14px;border-radius:4px}
 .pop input{width:100%;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 10px;margin:8px 0}
 .pop .acts{display:flex;flex-wrap:wrap;gap:6px}.pop .acts button{border:1px solid var(--line);min-height:40px;padding:0 11px;font-size:14px;font-weight:600}
-.pop dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;font-size:15px}.pop dt{font-weight:700}.pop dd{margin:0;color:var(--soft)}
 #cnt{margin:0 0 8px;color:var(--soft);font-size:14px}
 #bl h3{position:sticky;top:-12px;z-index:1;display:flex;align-items:center;gap:8px;margin:8px -12px 2px;padding:3px 10px 3px 14px;background:var(--panel);border-top:1px solid var(--line);font-size:15px;font-weight:700}#bl h3 .gh{display:grid;place-items:center;width:40px;height:36px;padding:0;border:1px solid var(--line)}#bl h3 .fold{flex:1;height:36px;margin-left:-8px;padding:0 8px;border:0;text-align:left;font-size:15px;font-weight:700}#bl h3 .fold:disabled{opacity:1}#bl h3 span{margin-left:auto;font-size:13px;font-weight:500;color:var(--soft)}
 .br{display:flex;align-items:center;gap:4px}.br.off .it{color:var(--soft)}.br.off i{opacity:.4}
 .pop .ck{flex:none;width:22px;height:22px;margin:9px 4px;padding:0;accent-color:var(--hot)}
 #none{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 20px;z-index:2}#none p{margin:0;font-weight:600}
 #none button{margin-top:10px;height:42px;padding:0 16px;background:var(--hot);color:var(--bg);font-weight:700}#none button:hover{background:var(--hot)}
-#credit{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}#credit a{color:inherit}
+#hint{position:fixed;left:0;top:0;z-index:9;max-width:230px;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;line-height:1.3;pointer-events:none}
+#credit{flex:none;margin:0 4px 0 auto;padding-left:10px;font-size:14px;color:var(--soft)}#credit a{color:inherit}#credit i{font-style:normal;display:none}@media(max-width:640px){#credit span{display:none}#credit i{display:inline}#credit{font-size:13px}}
 #toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:7px 14px;border-radius:10px;font-size:14px;font-weight:600;max-width:70%}
 #foot{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
 #foot button{height:44px}#find{display:flex;align-items:center;gap:8px;padding:0 14px 0 11px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:600}
@@ -85,27 +85,27 @@ header button{height:32px;padding:0 10px;white-space:nowrap}
 </style>
 <main id="stage" aria-label="3D room with movable blocks">
 <div id="view">
-<div id="cb"><svg id="cube" viewBox="-46 -46 92 92" role="group" aria-label="View cube: drag to turn the room, or choose a face"></svg><button id="spin" title="turn the room 90°" aria-label="Turn the room 90 degrees"></button></div>
-<button id="fit" class="ico" title="fit the whole room on screen" aria-label="Fit the whole room on screen"></button>
-<button id="gho" class="ico" aria-pressed="false" title="ghost: see through the top piece of each stack (g)" aria-label="Ghost the top piece of each stack"></button>
-<button id="ovl" class="ico" hidden aria-pressed="false" title="outline blocks that sink deep into each other" aria-label="Outline overlapping blocks"></button>
+<div id="cb"><svg id="cube" viewBox="-46 -46 92 92" role="group" aria-label="View cube: drag to turn the room, or choose a face" data-tip="click a face to look from that side, or drag to turn the room"></svg><button id="spin" aria-label="Turn the room 90 degrees" data-tip="turn the room 90°"></button></div>
+<button id="fit" class="ico" aria-label="Fit the whole room on screen" data-tip="fit the whole room on screen"></button>
+<button id="gho" class="ico" aria-pressed="false" aria-label="Ghost the top piece of each stack" data-tip="see through the top piece of each stack (g)"></button>
+<button id="ovl" class="ico" hidden aria-pressed="false" aria-label="Outline overlapping blocks" data-tip="outline blocks that sink deep into each other"></button>
 </div>
-<div id="foot"><button id="find"><span id="fi"></span>Blocks</button><button id="help" class="ico" title="controls" aria-label="Controls"></button></div>
+<div id="foot"><button id="find" data-tip="see the list of blocks"><span id="fi"></span>Blocks</button></div>
 <div id="insp" hidden>
 <b id="nm"></b><p id="pos" hidden></p>
 <div class="row ed">
-<div class="seg" id="tip" role="group" aria-label="Which way up"><button data-up="2">Upright</button><button data-up="1">On its side</button><button data-up="0">On end</button></div>
-<div class="seg" role="group" aria-label="Rotate"><button id="rl" aria-label="Rotate 30 degrees left">↺ 30°</button><button id="rr" aria-label="Rotate 30 degrees right">↻ 30°</button><label>Angle <input id="ang" type="number" inputmode="numeric" step="5"></label></div>
-<div class="seg" id="jt" role="group" aria-label="Joints"><label>Joints <input id="jr" type="range" max="180" step="1" aria-label="Joint angle"><output id="jo"></output></label><button id="jf">Flat</button></div>
-<div class="seg" role="group" aria-label="Height"><button id="zup" title="page up">Raise</button><button id="zdn" title="page down">Lower</button></div>
-<div class="seg"><button id="out" title="delete">Take out</button></div>
+<div class="seg" id="tip" role="group" aria-label="Which way up"><button data-up="2" data-tip="the usual way up (t to switch)">Upright</button><button data-up="1" data-tip="rest it on its long side (t to switch)">On its side</button><button data-up="0" data-tip="stand it on end (t to switch)">On end</button></div>
+<div class="seg" role="group" aria-label="Rotate"><button id="rl" aria-label="Rotate 30 degrees left" data-tip="turn left 30°">↺ 30°</button><button id="rr" aria-label="Rotate 30 degrees right" data-tip="turn right 30° (r). 15° with shift + r">↻ 30°</button><label>Angle <input id="ang" type="number" inputmode="numeric" step="5" data-tip="type an exact angle"></label></div>
+<div class="seg" id="jt" role="group" aria-label="Joints"><label>Joints <input id="jr" type="range" max="180" step="1" aria-label="Joint angle" data-tip="open or close the joints"><output id="jo"></output></label><button id="jf" data-tip="open the joints all the way">Flat</button></div>
+<div class="seg" role="group" aria-label="Height"><button id="zup" data-tip="rest on the next surface up (page up)">Raise</button><button id="zdn" data-tip="drop to the next surface down (page down)">Lower</button></div>
+<div class="seg"><button id="out" data-tip="take out of the room (delete)">Take out</button></div>
 </div></div>
 <div id="lp" class="pop" hidden><h2>Layouts</h2><div id="ll"></div>
 <div class="ed"><input id="lname" maxlength="60" placeholder="Name for a layout" aria-label="Layout name">
 <div class="acts"><button id="lcopy">Save a copy</button><button id="lnew">New empty room</button><button id="lren">Rename this one</button><button id="lreset">Reset to original</button><button id="ldel">Delete this one</button></div></div></div>
 <div id="bp" class="pop" hidden><h2>Blocks</h2><p id="cnt"></p><div class="acts ed"><button id="all">Check all</button><button id="nil">Uncheck all</button></div><input id="q" type="search" placeholder="Find a block" aria-label="Find a block"><div id="bl"></div></div>
-<div id="hp" class="pop" hidden><h2>Controls</h2><dl id="keys"></dl><p id="credit">Room and most block measurements come from the <a href="https://diegozc.com/quantum-tag/">Quantum Tag map at diegozc.com</a>.</p></div>
 <div id="none" hidden><p>The room is empty.</p><button id="open" class="ed">Choose blocks</button></div>
+<div id="hint" hidden></div>
 <div id="toast" role="status" hidden></div>
 </main>
 <script src="three.min.js"></script>
@@ -200,9 +200,8 @@ const ICON={fit:svg('<rect x="2.5" y="2.5" width="19" height="19" rx="3.500"/><p
  ghost:svg('<path class="bd" fill="currentColor" d="M5 10.5a7 7 0 0 1 14 0V20l-2.4-1.8L14.3 20 12 18.2 9.7 20l-2.3-1.8L5 20z"/><g class="in" stroke="none"><circle cx="9.6" cy="10.6" r="1.4"/><circle cx="14.4" cy="10.6" r="1.4"/></g>','ghost'),
  spin:svg('<path d="M20.500 18.500C12.500 19.500 6 14.500 5.500 5.500M1.500 10L5.500 5l4.500 4.500"/>'),
  over:svg('<rect x="4" y="4" width="11" height="11" rx="1.5"/><rect x="9" y="9" width="11" height="11" rx="1.5"/>'),
- list:svg('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'),
- help:svg('<path d="M8.5 9a3.5 3.5 0 1 1 5.2 3.1c-1.1.6-1.7 1.3-1.7 2.4M12 18.5h.01"/>')};
-for(const[i,k]of[['fit','fit'],['gho','ghost'],['ovl','over'],['fi','list'],['help','help'],['spin','spin']])$(i).innerHTML=ICON[k];
+ list:svg('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>')};
+for(const[i,k]of[['fit','fit'],['gho','ghost'],['ovl','over'],['fi','list'],['spin','spin']])$(i).innerHTML=ICON[k];
 
 /* ---------- 2D geometry ---------- */
 const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
@@ -493,7 +492,7 @@ $('ang').onchange=e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&only())
 $('ang').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('jr').oninput=e=>fold(+e.target.value);$('jf').onclick=()=>fold(180);
 $('tip').onclick=e=>{const u=e.target.dataset.up;if(u)tip(+u)};
-const pops={lay:'lp',find:'bp',help:'hp'};
+const pops={lay:'lp',find:'bp'};
 /* on a wide screen the room moves over to sit beside the open block list */
 function beside(){const p=vw>900&&!$('bp').hidden?330:0;if(p!==pad){pad=p;stage.style.setProperty('--pad',p+'px');V.zoom===1?fit(true):draw()}}
 function closePops(){for(const k in pops){$(pops[k]).hidden=true;$(k).setAttribute('aria-expanded',false)}armed=false;$('ldel').textContent='Delete this one';queueMicrotask(beside)}
@@ -511,14 +510,20 @@ function blocks(){const q=$('q').value.toLowerCase();B.forEach(b=>b.row=null);co
  k.onclick=v=>{if(!b.on){if(!canEdit)return;toggle([b],true);pick(b);return}pick(b,v.shiftKey);if(!v.shiftKey&&!wide()){closePops();cv.focus({preventScroll:true})}};
  if(canEdit)e.append(c);e.append(k);b.row={e,c,k};return e};
  $('bl').replaceChildren(...GROUPS.flatMap(g=>{const all=B.filter(b=>g.t.includes(b.t)),L=(g.n.toLowerCase().includes(q)?all:all.filter(b=>b.name.toLowerCase().includes(q))).sort((a,b)=>g.t.indexOf(a.t)-g.t.indexOf(b.t)||a.name.localeCompare(b.name,'en',{numeric:true}));
-  g.h=null;if(!L.length)return[];const h=document.createElement('h3'),z=document.createElement('button'),shut=!q&&folded.has(g.n);z.className='fold';z.textContent=(shut?'▸ ':'▾ ')+g.n;z.setAttribute('aria-expanded',!shut);z.disabled=!!q;z.onclick=()=>{folded.has(g.n)?folded.delete(g.n):folded.add(g.n);try{localStorage.setItem('qt.player.folded',JSON.stringify([...folded]))}catch(e){}const i=GROUPS.indexOf(g);blocks();GROUPS[i].h.querySelector('.fold').focus({preventScroll:true})};const s=document.createElement('span'),y=document.createElement('button');y.className='gh';y.innerHTML=ICON.ghost;y.title='ghost '+g.n.toLowerCase();y.setAttribute('aria-label','Ghost '+g.n.toLowerCase());y.setAttribute('aria-pressed',g.t.every(t=>haze.has(t)));y.onclick=()=>{const on=!g.t.every(t=>haze.has(t));g.t.forEach(t=>on?haze.add(t):haze.delete(t));y.setAttribute('aria-pressed',on);moved=true;look()};h.append(z,s,y);g.h=h;g.s=s;g.all=all;return shut?[h]:[h,...L.map(row)]}));look()}
+  g.h=null;if(!L.length)return[];const h=document.createElement('h3'),z=document.createElement('button'),shut=!q&&folded.has(g.n);z.className='fold';z.textContent=(shut?'▸ ':'▾ ')+g.n;z.setAttribute('aria-expanded',!shut);z.disabled=!!q;z.onclick=()=>{folded.has(g.n)?folded.delete(g.n):folded.add(g.n);try{localStorage.setItem('qt.player.folded',JSON.stringify([...folded]))}catch(e){}const i=GROUPS.indexOf(g);blocks();GROUPS[i].h.querySelector('.fold').focus({preventScroll:true})};const s=document.createElement('span'),y=document.createElement('button');y.className='gh';y.innerHTML=ICON.ghost;y.dataset.tip='see through all '+g.n.toLowerCase();y.setAttribute('aria-label','Ghost '+g.n.toLowerCase());y.setAttribute('aria-pressed',g.t.every(t=>haze.has(t)));y.onclick=()=>{const on=!g.t.every(t=>haze.has(t));g.t.forEach(t=>on?haze.add(t):haze.delete(t));y.setAttribute('aria-pressed',on);moved=true;look()};h.append(z,s,y);g.h=h;g.s=s;g.all=all;return shut?[h]:[h,...L.map(row)]}));look()}
 $('all').onclick=()=>{const st=snap(B);B.forEach(b=>{b.on=true;place(b)});commit(st)};$('nil').onclick=()=>toggle(B.filter(b=>b.on),false);$('out').onclick=()=>toggle([...sel],false);
 $('open').onclick=()=>$('find').click();
 $('q').oninput=blocks;
-function mode(){blocks();document.querySelectorAll('.ed').forEach(e=>e.hidden=!canEdit);
- const K=canEdit?[['Drag a block','Move it. Drop it on another to stack'],['Arrow keys','Move 6 inches, or 1 with Shift'],['R','Turn 30°, or 15° with Shift'],['T','Tip: upright, side, end'],['Page Up / Down','Raise onto, or lower to, the next surface'],['Delete','Take the block out of the room'],['Shift + click','Select several blocks'],['Ctrl/Cmd + Z','Undo. Add Shift to redo']]:[['Click a block','See its name']];
- K.push(['G','Ghost: see and click through the top piece of each stack. To ghost a whole group, use its button in the Blocks list'],['Drag the floor','Turn and tilt the room'],['Cube','Drag it to turn the room, or click a face to look from that side. Click it again for the angled view'],['Curved arrow','Turn the room a quarter turn'],['Right-drag','Slide the view. On a phone, use two fingers'],['Scroll or pinch','Zoom']);if(canEdit)K.push(['On a phone','Tap a block first, then drag it']);
- $('keys').replaceChildren(...K.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}))}
+function mode(){blocks();document.querySelectorAll('.ed').forEach(e=>e.hidden=!canEdit);}
+
+/* ---------- Tooltips: any control with data-tip ---------- */
+{let on=null,wait=0;const h=$('hint'),hide=()=>{clearTimeout(wait);on=null;h.hidden=true};
+ const show=e=>{h.textContent=e.dataset.tip;h.hidden=false;const a=e.getBoundingClientRect(),w=h.offsetWidth,k=h.offsetHeight,side=e.closest('#view')&&innerWidth>560;
+  const x=side?a.left-w-10:a.left+a.width/2-w/2,y=side?a.top+a.height/2-k/2:a.bottom+k+14>innerHeight||e.closest('#insp,#foot')?a.top-k-8:a.bottom+8;
+  h.style.transform=`translate(${clamp(x,8,innerWidth-w-8)}px,${clamp(y,8,innerHeight-k-8)}px)`};
+ const aimAt=(e,ms)=>{const c=e&&e.closest&&e.closest('[data-tip]');if(c===on)return;const quick=!h.hidden;hide();if(c){on=c;wait=setTimeout(()=>c.isConnected&&show(c),quick?0:ms)}};
+ addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!e.buttons)aimAt(e.target,350)});addEventListener('pointerdown',hide,true);document.documentElement.addEventListener('pointerleave',hide);
+ addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))aimAt(e.target,0)});addEventListener('focusout',hide);addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('scroll',hide,true)}
 
 /* ---------- Saved layouts ----------
    layouts/{id}: {name, order, pieces: {p01: {name,x,y,z,yaw,up,j,on}, ...}}. Blocks not listed are out of the room. One document per layout; edits merge only the blocks that moved. */
