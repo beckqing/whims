@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quantum Tag course map</title>
+<title>quantum tag course map</title>
 <meta name="description" content="3D and top-down map of a Quantum Tag course built from gymnastics blocks and mats.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap">
 <style>
@@ -11,7 +11,7 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-button,input{font:inherit;color:inherit}
+body{text-transform:lowercase}button,input{font:inherit;color:inherit;text-transform:inherit}input{text-transform:none}input::placeholder{text-transform:lowercase}
 button{cursor:pointer;background:none;border:0;border-radius:8px}
 button:disabled{opacity:.38;cursor:default}
 button:hover:not(:disabled){background:light-dark(#0000000f,#ffffff17)}
@@ -29,8 +29,8 @@ header button{height:32px;padding:0 10px;white-space:nowrap}
 <header>
 <h1>Quantum Tag course</h1>
 <button id="lay" aria-haspopup="true" aria-expanded="false">Switchyard ▾</button>
-<button id="undo" class="ed" title="Undo (Ctrl or Cmd + Z)">Undo</button>
-<button id="redo" class="ed" title="Redo (Ctrl or Cmd + Shift + Z)">Redo</button>
+<button id="undo" class="ed" title="undo (ctrl or cmd + z)">Undo</button>
+<button id="redo" class="ed" title="redo (ctrl or cmd + shift + z)">Redo</button>
 <span id="stat" role="status"></span>
 </header>
 <style>
@@ -85,20 +85,20 @@ header button{height:32px;padding:0 10px;white-space:nowrap}
 </style>
 <main id="stage" aria-label="3D room with movable blocks">
 <div id="view">
-<div id="cb"><svg id="cube" viewBox="-46 -46 92 92" role="group" aria-label="View cube: drag to turn the room, or choose a face"></svg><button id="spin" title="Turn the room 90°" aria-label="Turn the room 90 degrees"></button></div>
-<button id="fit" class="ico" title="Fit the whole room on screen" aria-label="Fit the whole room on screen"></button>
-<button id="gho" class="ico" aria-pressed="false" title="Ghost: see through the top piece of each stack (G)" aria-label="Ghost the top piece of each stack"></button>
-<button id="ovl" class="ico" hidden aria-pressed="false" title="Outline blocks that sink deep into each other" aria-label="Outline overlapping blocks"></button>
+<div id="cb"><svg id="cube" viewBox="-46 -46 92 92" role="group" aria-label="View cube: drag to turn the room, or choose a face"></svg><button id="spin" title="turn the room 90°" aria-label="Turn the room 90 degrees"></button></div>
+<button id="fit" class="ico" title="fit the whole room on screen" aria-label="Fit the whole room on screen"></button>
+<button id="gho" class="ico" aria-pressed="false" title="ghost: see through the top piece of each stack (g)" aria-label="Ghost the top piece of each stack"></button>
+<button id="ovl" class="ico" hidden aria-pressed="false" title="outline blocks that sink deep into each other" aria-label="Outline overlapping blocks"></button>
 </div>
-<div id="foot"><button id="find"><span id="fi"></span>Blocks</button><button id="help" class="ico" title="Controls" aria-label="Controls"></button></div>
+<div id="foot"><button id="find"><span id="fi"></span>Blocks</button><button id="help" class="ico" title="controls" aria-label="Controls"></button></div>
 <div id="insp" hidden>
 <b id="nm"></b><p id="pos" hidden></p>
 <div class="row ed">
 <div class="seg" id="tip" role="group" aria-label="Which way up"><button data-up="2">Upright</button><button data-up="1">On its side</button><button data-up="0">On end</button></div>
 <div class="seg" role="group" aria-label="Rotate"><button id="rl" aria-label="Rotate 30 degrees left">↺ 30°</button><button id="rr" aria-label="Rotate 30 degrees right">↻ 30°</button><label>Angle <input id="ang" type="number" inputmode="numeric" step="5"></label></div>
 <div class="seg" id="jt" role="group" aria-label="Joints"><label>Joints <input id="jr" type="range" max="180" step="1" aria-label="Joint angle"><output id="jo"></output></label><button id="jf">Flat</button></div>
-<div class="seg" role="group" aria-label="Height"><button id="zup" title="Page Up">Raise</button><button id="zdn" title="Page Down">Lower</button></div>
-<div class="seg"><button id="out" title="Delete">Take out</button></div>
+<div class="seg" role="group" aria-label="Height"><button id="zup" title="page up">Raise</button><button id="zdn" title="page down">Lower</button></div>
+<div class="seg"><button id="out" title="delete">Take out</button></div>
 </div></div>
 <div id="lp" class="pop" hidden><h2>Layouts</h2><div id="ll"></div>
 <div class="ed"><input id="lname" maxlength="60" placeholder="Name for a layout" aria-label="Layout name">
@@ -511,7 +511,7 @@ function blocks(){const q=$('q').value.toLowerCase();B.forEach(b=>b.row=null);co
  k.onclick=v=>{if(!b.on){if(!canEdit)return;toggle([b],true);pick(b);return}pick(b,v.shiftKey);if(!v.shiftKey&&!wide()){closePops();cv.focus({preventScroll:true})}};
  if(canEdit)e.append(c);e.append(k);b.row={e,c,k};return e};
  $('bl').replaceChildren(...GROUPS.flatMap(g=>{const all=B.filter(b=>g.t.includes(b.t)),L=(g.n.toLowerCase().includes(q)?all:all.filter(b=>b.name.toLowerCase().includes(q))).sort((a,b)=>g.t.indexOf(a.t)-g.t.indexOf(b.t)||a.name.localeCompare(b.name,'en',{numeric:true}));
-  g.h=null;if(!L.length)return[];const h=document.createElement('h3'),z=document.createElement('button'),shut=!q&&folded.has(g.n);z.className='fold';z.textContent=(shut?'▸ ':'▾ ')+g.n;z.setAttribute('aria-expanded',!shut);z.disabled=!!q;z.onclick=()=>{folded.has(g.n)?folded.delete(g.n):folded.add(g.n);try{localStorage.setItem('qt.player.folded',JSON.stringify([...folded]))}catch(e){}const i=GROUPS.indexOf(g);blocks();GROUPS[i].h.querySelector('.fold').focus({preventScroll:true})};const s=document.createElement('span'),y=document.createElement('button');y.className='gh';y.innerHTML=ICON.ghost;y.title='Ghost '+g.n.toLowerCase();y.setAttribute('aria-label','Ghost '+g.n.toLowerCase());y.setAttribute('aria-pressed',g.t.every(t=>haze.has(t)));y.onclick=()=>{const on=!g.t.every(t=>haze.has(t));g.t.forEach(t=>on?haze.add(t):haze.delete(t));y.setAttribute('aria-pressed',on);moved=true;look()};h.append(z,s,y);g.h=h;g.s=s;g.all=all;return shut?[h]:[h,...L.map(row)]}));look()}
+  g.h=null;if(!L.length)return[];const h=document.createElement('h3'),z=document.createElement('button'),shut=!q&&folded.has(g.n);z.className='fold';z.textContent=(shut?'▸ ':'▾ ')+g.n;z.setAttribute('aria-expanded',!shut);z.disabled=!!q;z.onclick=()=>{folded.has(g.n)?folded.delete(g.n):folded.add(g.n);try{localStorage.setItem('qt.player.folded',JSON.stringify([...folded]))}catch(e){}const i=GROUPS.indexOf(g);blocks();GROUPS[i].h.querySelector('.fold').focus({preventScroll:true})};const s=document.createElement('span'),y=document.createElement('button');y.className='gh';y.innerHTML=ICON.ghost;y.title='ghost '+g.n.toLowerCase();y.setAttribute('aria-label','Ghost '+g.n.toLowerCase());y.setAttribute('aria-pressed',g.t.every(t=>haze.has(t)));y.onclick=()=>{const on=!g.t.every(t=>haze.has(t));g.t.forEach(t=>on?haze.add(t):haze.delete(t));y.setAttribute('aria-pressed',on);moved=true;look()};h.append(z,s,y);g.h=h;g.s=s;g.all=all;return shut?[h]:[h,...L.map(row)]}));look()}
 $('all').onclick=()=>{const st=snap(B);B.forEach(b=>{b.on=true;place(b)});commit(st)};$('nil').onclick=()=>toggle(B.filter(b=>b.on),false);$('out').onclick=()=>toggle([...sel],false);
 $('open').onclick=()=>$('find').click();
 $('q').oninput=blocks;
