@@ -85,7 +85,7 @@ header button{height:32px;padding:0 10px;white-space:nowrap}
 </div>
 <div id="foot"><button id="find">Blocks</button><button id="help">Controls</button></div>
 <div id="insp" hidden>
-<b id="nm"></b><p id="pos"></p>
+<b id="nm"></b><p id="pos" hidden></p>
 <div class="row ed">
 <div class="seg" id="tip" role="group" aria-label="Which way up"><button data-up="2">Upright</button><button data-up="1">On its side</button><button data-up="0">On end</button></div>
 <div class="seg" role="group" aria-label="Rotate"><button id="rl" aria-label="Rotate 30 degrees left">↺ 30°</button><button id="rr" aria-label="Rotate 30 degrees right">↻ 30°</button><label>Angle <input id="ang" type="number" inputmode="numeric" step="5"></label></div>
@@ -299,7 +299,7 @@ function fit(){const keep=pad;pad=0;const tall=vw<vh*.95;V.az=tall?(V.top?0:.3):
  let mx=0,my=0;for(const x of[-14,L+14])for(const y of[-14,W+AISLE+14])for(const z of[0,64]){const p=new THREE.Vector3(x,y,z).project(cam);mx=Math.max(mx,Math.abs(p.x));my=Math.max(my,Math.abs(p.y))}
  pad=keep;base=Math.min((vw-pad-(vw>560?170:20))/vw/mx,(vh-(tall?170:70))/vh/my);aim();draw()}
 const px=(x,y,z)=>{const p=new THREE.Vector3(x,y,z).project(cam);return[(p.x+1)*vw/2,(1-p.y)*vh/2]};
-const walls=[['North',-16,W/2],['South',L+16,W/2],['West',L/2,-24],['East',L/2,W+AISLE+16]].map(([n,x,y])=>{const e=document.createElement('span');e.className='wall';e.textContent=n;stage.append(e);return{e,x,y}});
+const walls=[].map(([n,x,y])=>{const e=document.createElement('span');e.className='wall';e.textContent=n;stage.append(e);return{e,x,y}});
 const tags=B.map(b=>{const e=document.createElement('span');e.className='tag';e.textContent=b.name;e.hidden=true;stage.append(e);b.tag=e;return e});
 let showNames=false,showBad=false,hover=null,bad=new Set();
 function paint(){raf=0;aim();if(moved){moved=false;gl.shadowMap.needsUpdate=true}
@@ -485,7 +485,7 @@ $('all').onclick=()=>{const st=snap(B);B.forEach(b=>{b.on=true;place(b)});commit
 $('open').onclick=()=>$('find').click();
 $('q').oninput=blocks;
 function mode(){blocks();document.querySelectorAll('.ed').forEach(e=>e.hidden=!canEdit);
- const K=canEdit?[['Drag a block','Move it. Drop it on another to stack'],['Arrow keys','Move 6 inches, or 1 with Shift'],['R','Turn 30°, or 15° with Shift'],['T','Tip: upright, side, end'],['Page Up / Down','Raise onto, or lower to, the next surface'],['Delete','Take the block out of the room'],['Shift + click','Select several blocks'],['Ctrl/Cmd + Z','Undo. Add Shift to redo']]:[['Click a block','See its name and place']];
+ const K=canEdit?[['Drag a block','Move it. Drop it on another to stack'],['Arrow keys','Move 6 inches, or 1 with Shift'],['R','Turn 30°, or 15° with Shift'],['T','Tip: upright, side, end'],['Page Up / Down','Raise onto, or lower to, the next surface'],['Delete','Take the block out of the room'],['Shift + click','Select several blocks'],['Ctrl/Cmd + Z','Undo. Add Shift to redo']]:[['Click a block','See its name']];
  K.push(['G','Ghost: see and click through the top piece of each stack. To ghost a whole group, use its button in the Blocks list'],['Drag the floor','Spin the room, from overhead down to floor level (slides it in Top view)'],['Right-drag','Slide the view'],['Scroll or pinch','Zoom']);if(canEdit)K.push(['On a phone','Tap a block first, then drag it']);
  $('keys').replaceChildren(...K.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}))}
 
